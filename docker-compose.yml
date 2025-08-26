@@ -1,0 +1,9 @@
+services:
+  app-ip:
+    build:
+      context: .
+      dockerfile: ./docker/dockerfile
+    environment:
+      TRUSTED_PROXY: "172.18.0.0/16"
+    ports:
+      - "8080:80"

@@ -1,0 +1,19 @@
+FROM php:8.3-fpm-alpine
+
+# Install nginx
+RUN apk add --no-cache nginx
+
+# Create required dirs
+RUN mkdir -p /run/nginx /var/www/html
+
+# Copy application
+COPY public /var/www/html
+RUN chown -R www-data:www-data /var/www/html
+
+# Copy entrypoint
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 80
+
+CMD ["/entrypoint.sh"]
